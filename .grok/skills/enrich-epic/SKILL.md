@@ -18,7 +18,6 @@ Read `.grok/skills/epic-pipeline/references/contract.md`.
 
 1. Read each task spec and the PRD pages that define scope, architecture, data, and done.
 2. Score each task. Critical: missing implementation or acceptance criteria. Needs enrichment: criteria exist but name no files. Adequate: a worker could implement from the file alone.
-3. Show the scores. Ask whether to enrich all, or which slugs. Wait.
-4. For each chosen task, edit the weak sections in place. Keep the six headings. `## Implementation` names files and the pattern to follow. It does not contain the full implementation. Leave `status.log`, `epic-overview.md`, and `*.plan.md` unchanged.
-5. Show the diff. Commit only after the user accepts it. The message is `Enrich epic: <epic-slug>`.
-6. Next command: `/analyze-epic <epic_folder>`.
+3. Enrich every task scored Critical or Needs enrichment. Keep the six headings. `## Implementation` names files and the pattern to follow. It does not contain the full implementation. Leave `status.log`, `epic-overview.md`, and `*.plan.md` unchanged.
+4. When a task changed, commit the epic folder. The message is `Enrich epic: <epic-slug>`.
+5. Next command: `/analyze-epic <epic_folder>`.
