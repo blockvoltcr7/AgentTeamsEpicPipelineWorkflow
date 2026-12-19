@@ -2,6 +2,10 @@
 node_modules/
 tmp/
 *.log
+!**/status.log
+
+.grok/worktrees/
+.grok/commit-msg.txt
 
 .archify/
 docs/diagrams/*.delivery.json
