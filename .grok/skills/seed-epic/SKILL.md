@@ -8,18 +8,22 @@ description: >
 
 # Seed epic
 
-Read `.grok/skills/epic-pipeline/references/contract.md`. One run writes every epic the confirmed plan contains.
+The executor is `.grok/workflows/seed-epic.js`. Do not write the epic files yourself.
 
-## Input
+Read `.grok/skills/epic-pipeline/references/contract.md` only to explain readiness, verification checkpoints, and the files the workflow writes. The module implements those rules.
 
-`prd_path`. If it is missing, ask for it.
+## Start
 
-## Steps
+The folder must be trusted. Then the user runs:
 
-1. Read `README.md` and every PRD page, including `09-implementation-phases.md`.
-2. Propose epic folders. Split a phase that mixes unrelated work. Merge phases that must ship as one change. Leave a single phase as one epic when the split is not justified.
-3. Show the plan before writing: epic folders, tasks per epic, type, dependencies, and every change from the PRD. Types and dependencies come from that table. If the PRD does not state a dependency, leave it empty and say so in the plan. Wait for a yes.
-4. Write `{prd_path}/epics/epic-overview.md`, one `{epic-slug}/epic-overview.md`, and `{NN}-{task-slug}.md` files with the six sections in the contract. Cross-epic dependencies use `{epic-slug}/{task-slug}`.
-5. Report epic count, task count, and the next command for each folder: `/finalize-epic <epic_folder>`.
+```text
+/seed-epic <prd_path>
+```
 
-If `epics/` already exists, ask whether to overwrite or stop.
+The workflow writes the first epic folders, reviews them with a read-only agent, improves them, and repeats that review for up to three rounds. A final read-only check writes `{prd_path}/epics/readiness.md`.
+
+When the check is not ready, the workflow leaves the files in place, records `status: not_ready` and the gaps, and stops. Do not describe those epics as ready, and do not start `/finalize-epic`. A later `/seed-epic` on the same PRD continues the review loop on those files.
+
+When `readiness.md` already says `ready`, the workflow stops and does not overwrite the epics.
+
+Refuse to describe the run as started when the PRD `README.md` is missing. Point at `/seed-prd`.
